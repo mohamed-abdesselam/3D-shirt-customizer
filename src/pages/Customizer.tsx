@@ -11,6 +11,7 @@ import { downloadCanvasToImage, reader } from '../config/helpers';
 import { EditorTabs, FilterTabs, DecalTypes } from '../config/constants';
 import { fadeAnimation, slideAnimation } from '../config/motion';
 import { ColorPicker, CustomButton, FilePicker, Tab, AIPicker } from '../components';
+import OrderDialog from '../components/OrderDialog';
 
 const Customizer = () => {
   const snap = useSnapshot(state);
@@ -150,15 +151,16 @@ const Customizer = () => {
           </motion.div>
 
           <motion.div
-            className="absolute z-10 top-5 right-5"
+            className="absolute z-10 top-5 right-5 flex items-center gap-2"
             {...fadeAnimation}
           >
             <CustomButton
-              type="filled"
+              type="outline"
               title="Go Back"
               handleClick={() => state.intro = true}
               customStyles="w-fit px-4 py-2.5 font-bold text-sm"
             />
+            <OrderDialog />
           </motion.div>
 
           <motion.div

@@ -8,6 +8,8 @@ const state = proxy({
   editmode: false,
   logoDecal: '/threejs.png',
   fullDecal: '/threejs.png',
+  logoPosition: [0, 0.04, 0.15] as [number, number, number],
+  logoScale: 0.15,
 });
 
 export default state;
