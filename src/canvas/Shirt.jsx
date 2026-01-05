@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { easing } from "maath";
 import { useSnapshot } from "valtio";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -147,6 +147,20 @@ const Shirt = () => {
   const logoTexture = useTexture(snap.logoDecal);
   const fullTexture = useTexture(snap.fullDecal);
 
+  // Flip textures vertically for glTF compatibility
+  useEffect(() => {
+    if (logoTexture) {
+      logoTexture.flipY = false;
+      logoTexture.needsUpdate = true;
+    }
+  }, [logoTexture]);
+  
+  useEffect(() => {
+    if (fullTexture) {
+      fullTexture.flipY = false;
+      fullTexture.needsUpdate = true;
+    }
+  }, [fullTexture]);
   useFrame((_, delta) => {
     easing.dampC(materials.lambert1.color, snap.color, 0.25, delta);
   });
